@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusYield — The Self-Driving Yield Engine</title>
+    <meta name="description"
+        content="Fully autonomous, non-custodial yield optimization on BNB Chain. Powered by AsterDEX Earn and PancakeSwap V3.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.5" fill="none" />
+                        <path d="M20 8L28 16L20 24L12 16Z" fill="url(#logoGrad)" opacity="0.8" />
+                        <path d="M20 16L28 24L20 32L12 24Z" fill="url(#logoGrad)" opacity="0.5" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#F0B90B" />
+                                <stop offset="100%" stop-color="#FCD535" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">NexusYield</span>
+            </a>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#strategy" class="nav-link">Strategy</a>
+                <a href="#risk" class="nav-link">Risk Monitor</a>
+                <a href="#automation" class="nav-link">Automation</a>
+            </div>
+            <button class="btn-connect" id="connectBtn">
+                <span class="btn-pulse"></span>
+                Connect Wallet
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Autonomous Protocol on BNB Chain
+            </div>
+            <h1 class="hero-title">
+                The <span class="gradient-text">Self-Driving</span><br>
+                Yield Engine
+            </h1>
+            <p class="hero-subtitle">
+                Smart contracts that never sleep. Deterministic strategies that outperform emotion.
+                Fully autonomous yield optimization powered by AsterDEX Earn.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="tvlValue">$0.00</span>
+                    <span class="hero-stat-label">Total Value Locked</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="apyValue">0.00%</span>
+                    <span class="hero-stat-label">Current APY</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="rebalanceValue">0</span>
+                    <span class="hero-stat-label">Auto-Rebalances</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn-primary" id="depositBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    Deposit BNB
+                </button>
+                <button class="btn-secondary" id="learnBtn">
+                    Learn How It Works
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10m0 0l-3-3m3 3l-3 3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="engine-visualization" id="engineViz">
+                <div class="engine-ring ring-outer">
+                    <div class="engine-node node-vault" data-label="Vault">
+                        <div class="node-inner">🏦</div>
+                    </div>
+                </div>
+                <div class="engine-ring ring-middle">
+                    <div class="engine-node node-aster" data-label="AsterDEX">
+                        <div class="node-inner">⚡</div>
+                    </div>
+                    <div class="engine-node node-pancake" data-label="PancakeSwap">
+                        <div class="node-inner">🥞</div>
+                    </div>
+                </div>
+                <div class="engine-ring ring-inner">
+                    <div class="engine-node node-brain" data-label="Strategy">
+                        <div class="node-inner">🧠</div>
+                    </div>
+                </div>
+                <div class="engine-particles" id="particles"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="section" id="dashboard">
+        <div class="section-header">
+            <h2 class="section-title">Live Dashboard</h2>
+            <p class="section-desc">Real-time protocol metrics — updated every block</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card glass">
+                <div class="metric-icon" style="--accent: #F0B90B">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value" id="totalAssets">$2,847,392</span>
+                    <span class="metric-label">Total Assets</span>
+                    <span class="metric-change positive">+12.4% this week</span>
+                </div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon" style="--accent: #00D395">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value" id="currentAPY">24.7%</span>
+                    <span class="metric-label">Blended APY</span>
+                    <span class="metric-change positive">AsterDEX + PSv3 Combined</span>
+                </div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon" style="--accent: #7B61FF">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value" id="compoundCount">847</span>
+                    <span class="metric-label">Auto-Compounds</span>
+                    <span class="metric-change positive">Last: 14 min ago</span>
+                </div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon" style="--accent: #FF6B6B">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value" id="riskScore">23</span>
+                    <span class="metric-label">Risk Score</span>
+                    <span class="metric-change positive">Low Risk — Normal Operations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Allocation Chart -->
+        <div class="allocation-section">
+            <div class="allocation-card glass">
+                <h3 class="card-title">Capital Allocation</h3>
+                <div class="allocation-visual">
+                    <div class="donut-chart" id="allocationChart">
+                        <svg viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)"
+                                stroke-width="20" />
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#F0B90B" stroke-width="20"
+                                stroke-dasharray="352 503" stroke-dashoffset="0" class="donut-aster"
+                                transform="rotate(-90 100 100)" />
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#00D395" stroke-width="20"
+                                stroke-dasharray="151 503" stroke-dashoffset="-352" class="donut-pancake"
+                                transform="rotate(-90 100 100)" />
+                        </svg>
+                        <div class="donut-center">
+                            <span class="donut-total" id="totalAllocated">100%</span>
+                            <span class="donut-label">Deployed</span>
+                        </div>
+                    </div>
+                    <div class="allocation-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background:#F0B90B"></div>
+                            <div class="legend-info">
+                                <span class="legend-name">AsterDEX Earn (asBNB)</span>
+                                <span class="legend-value" id="asterPct">70%</span>
+                            </div>
+                            <span class="legend-amount" id="asterAmount">$1,993,174</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background:#00D395"></div>
+                            <div class="legend-info">
+                                <span class="legend-name">PancakeSwap V3 LP</span>
+                                <span class="legend-value" id="pancakePct">30%</span>
+                            </div>
+                            <span class="legend-amount" id="pancakeAmount">$854,218</span>
+                        </div>
+                        <div class="legend-divider"></div>
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background:rgba(255,255,255,0.2)"></div>
+                            <div class="legend-info">
+                                <span class="legend-name">Idle Buffer</span>
+                                <span class="legend-value">5%</span>
+                            </div>
+                            <span class="legend-amount">$142,370</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="yield-card glass">
+                <h3 class="card-title">Yield Breakdown</h3>
+                <div class="yield-sources">
+                    <div class="yield-source">
+                        <div class="yield-header">
+                            <span class="yield-name">⚡ AsterDEX Staking Yield</span>
+                            <span class="yield-apy">28.3% APY</span>
+                        </div>
+                        <div class="yield-bar">
+                            <div class="yield-fill"
+                                style="width:85%; background: linear-gradient(90deg, #F0B90B, #FCD535)"></div>
+                        </div>
+                        <span class="yield-detail">asBNB appreciation + Launchpool rewards</span>
+                    </div>
+                    <div class="yield-source">
+                        <div class="yield-header">
+                            <span class="yield-name">🥞 PancakeSwap V3 Fees</span>
+                            <span class="yield-apy">16.8% APY</span>
+                        </div>
+                        <div class="yield-bar">
+                            <div class="yield-fill"
+                                style="width:55%; background: linear-gradient(90deg, #00D395, #00F5A0)"></div>
+                        </div>
+                        <span class="yield-detail">Concentrated LP trading fees</span>
+                    </div>
+                    <div class="yield-source">
+                        <div class="yield-header">
+                            <span class="yield-name">🔄 Compound Interest</span>
+                            <span class="yield-apy">+4.2% Boost</span>
+                        </div>
+                        <div class="yield-bar">
+                            <div class="yield-fill"
+                                style="width:35%; background: linear-gradient(90deg, #7B61FF, #A78BFA)"></div>
+                        </div>
+                        <span class="yield-detail">Auto-compound effect on base yields</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="section" id="strategy">
+        <div class="section-header">
+            <h2 class="section-title">Strategy Engine</h2>
+            <p class="section-desc">How the autonomous allocation engine works</p>
+        </div>
+
+        <div class="strategy-flow">
+            <div class="flow-step glass">
+                <div class="flow-number">01</div>
+                <div class="flow-icon">📥</div>
+                <h3>Deposit</h3>
+                <p>Users deposit BNB into the ERC-4626 vault and receive nvBNB shares</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step glass">
+                <div class="flow-number">02</div>
+                <div class="flow-icon">🧠</div>
+                <h3>Assess Risk</h3>
+                <p>RiskEngine calculates on-chain volatility from PancakeSwap V3 TWAP oracle</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step glass">
+                <div class="flow-number">03</div>
+                <div class="flow-icon">⚖️</div>
+                <h3>Allocate</h3>
+                <p>StrategyEngine splits capital: safe (AsterDEX) vs aggressive (PancakeSwap LP)</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step glass">
+                <div class="flow-number">04</div>
+                <div class="flow-icon">🔄</div>
+                <h3>Compound</h3>
+                <p>AutoCompounder permissionlessly harvests and re-deploys yield for 0.5% bounty</p>
+            </div>
+        </div>
+
+        <!-- Four Pillars -->
+        <div class="pillars-grid">
+            <div class="pillar-card glass">
+                <div class="pillar-icon">🔗</div>
+                <h3>Integrate</h3>
+                <p>AsterDEX Earn is the primary yield engine. asBNB minting provides baseline ~28% APY from BNB staking,
+                    Launchpool, and Megadrop rewards.</p>
+                <div class="pillar-tag">Core Primitive</div>
+            </div>
+            <div class="pillar-card glass">
+                <div class="pillar-icon">📈</div>
+                <h3>Stack</h3>
+                <p>Earned yield is re-deployed into PancakeSwap V3 concentrated liquidity positions, stacking additional
+                    fee revenue on top of base yield.</p>
+                <div class="pillar-tag">Composable</div>
+            </div>
+            <div class="pillar-card glass">
+                <div class="pillar-icon">⚡</div>
+                <h3>Automate</h3>
+                <p>Zero manual buttons. Zero multisigs. The compound function is permissionless — anyone can trigger it
+                    and earn a 0.5% bounty as reward.</p>
+                <div class="pillar-tag">100% On-Chain</div>
+            </div>
+            <div class="pillar-card glass">
+                <div class="pillar-icon">🛡️</div>
+                <h3>Protect</h3>
+                <p>IL Shield monitors positions in real-time. Safe Harbor mode auto-exits LP when volatility spikes,
+                    moving everything to AsterDEX.</p>
+                <div class="pillar-tag">Non-Custodial</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Monitor -->
+    <section class="section" id="risk">
+        <div class="section-header">
+            <h2 class="section-title">Risk Monitor</h2>
+            <p class="section-desc">On-chain volatility oracle and impermanent loss shield</p>
+        </div>
+
+        <div class="risk-grid">
+            <div class="risk-gauge-card glass">
+                <h3 class="card-title">Volatility Risk Score</h3>
+                <div class="gauge-container">
+                    <div class="gauge" id="riskGauge">
+                        <svg viewBox="0 0 200 120">
+                            <defs>
+                                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00D395" />
+                                    <stop offset="50%" stop-color="#F0B90B" />
+                                    <stop offset="100%" stop-color="#FF4444" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)"
+                                stroke-width="12" stroke-linecap="round" />
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)"
+                                stroke-width="12" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="189"
+                                id="gaugeArc" />
+                            <circle cx="100" cy="100" r="4" fill="#F0B90B" id="gaugeNeedle" />
+                        </svg>
+                        <div class="gauge-value">
+                            <span class="gauge-number" id="gaugeNumber">23</span>
+                            <span class="gauge-label">/ 100</span>
+                        </div>
+                        <div class="gauge-status low" id="gaugeStatus">LOW RISK</div>
+                    </div>
+                </div>
+                <div class="risk-factors">
+                    <div class="risk-factor">
+                        <span class="risk-factor-label">Price Volatility</span>
+                        <div class="risk-factor-bar">
+                            <div class="risk-factor-fill" style="width:18%; background:#00D395"></div>
+                        </div>
+                        <span class="risk-factor-value">1.2%</span>
+                    </div>
+                    <div class="risk-factor">
+                        <span class="risk-factor-label">TWAP Deviation</span>
+                        <div class="risk-factor-bar">
+                            <div class="risk-factor-fill" style="width:12%; background:#00D395"></div>
+                        </div>
+                        <span class="risk-factor-value">0.8%</span>
+                    </div>
+                    <div class="risk-factor">
+                        <span class="risk-factor-label">Impermanent Loss</span>
+                        <div class="risk-factor-bar">
+                            <div class="risk-factor-fill" style="width:8%; background:#00D395"></div>
+                        </div>
+                        <span class="risk-factor-value">0.3%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="il-shield-card glass">
+                <h3 class="card-title">
+                    <span class="shield-icon">🛡️</span>
+                    Impermanent Loss Shield
+                </h3>
+                <div class="shield-status active" id="shieldStatus">
+                    <div class="shield-indicator"></div>
+                    <span>ACTIVE — Monitoring All Positions</span>
+                </div>
+                <div class="shield-metrics">
+                    <div class="shield-metric">
+                        <span class="shield-metric-value">0.3%</span>
+                        <span class="shield-metric-label">Current IL</span>
+                    </div>
+                    <div class="shield-metric">
+                        <span class="shield-metric-value">2.0%</span>
+                        <span class="shield-metric-label">Exit Threshold</span>
+                    </div>
+                    <div class="shield-metric">
+                        <span class="shield-metric-value">5.0%</span>
+                        <span class="shield-metric-label">Safe Harbor Trigger</span>
+                    </div>
+                </div>
+                <div class="shield-timeline">
+                    <h4>Protection History</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-dot green"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">2 hours ago</span>
+                            <span class="timeline-text">IL check passed — 0.3% (within threshold)</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot green"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">4 hours ago</span>
+                            <span class="timeline-text">IL check passed — 0.1% (within threshold)</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot yellow"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">Yesterday</span>
+                            <span class="timeline-text">Safe Harbor activated — BNB price drop 4.2%</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot green"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">Yesterday</span>
+                            <span class="timeline-text">Safe Harbor deactivated — Risk normalized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automation Section -->
+    <section class="section" id="automation">
+        <div class="section-header">
+            <h2 class="section-title">Automation Log</h2>
+            <p class="section-desc">Every action is autonomous, permissionless, and on-chain</p>
+        </div>
+
+        <div class="automation-grid">
+            <div class="auto-stats glass">
+                <div class="auto-stat">
+                    <span class="auto-stat-value" id="totalCompounds">847</span>
+                    <span class="auto-stat-label">Total Compounds</span>
+                </div>
+                <div class="auto-stat">
+                    <span class="auto-stat-value" id="totalBounties">42.3 BNB</span>
+                    <span class="auto-stat-label">Bounties Paid</span>
+                </div>
+                <div class="auto-stat">
+                    <span class="auto-stat-value" id="totalRebalances">156</span>
+                    <span class="auto-stat-label">Rebalances</span>
+                </div>
+                <div class="auto-stat">
+                    <span class="auto-stat-value">99.7%</span>
+                    <span class="auto-stat-label">Uptime</span>
+                </div>
+            </div>
+
+            <div class="activity-log glass">
+                <div class="log-header">
+                    <h3 class="card-title">Recent Activity</h3>
+                    <div class="log-live">
+                        <span class="live-dot"></span>
+                        Live
+                    </div>
+                </div>
+                <div class="log-entries" id="logEntries">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Modal -->
+    <div class="modal-overlay" id="depositModal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3>Deposit BNB</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Amount (BNB)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="depositAmount" placeholder="0.0" min="0.01" step="0.01">
+                        <button class="btn-max">MAX</button>
+                    </div>
+                    <span class="input-hint">Minimum: 0.01 BNB</span>
+                </div>
+                <div class="deposit-preview">
+                    <div class="preview-row">
+                        <span>You'll receive</span>
+                        <span class="preview-value" id="sharesPreview">0.0 nvBNB</span>
+                    </div>
+                    <div class="preview-row">
+                        <span>Current share price</span>
+                        <span class="preview-value">1.047 BNB</span>
+                    </div>
+                    <div class="preview-row">
+                        <span>Est. yearly yield</span>
+                        <span class="preview-value highlight">24.7% APY</span>
+                    </div>
+                </div>
+                <button class="btn-primary btn-full" id="confirmDeposit">
+                    Deposit & Start Earning
+                </button>
+                <p class="modal-disclaimer">100% non-custodial. Withdraw anytime. No lock periods.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-text">NexusYield</span>
+                <p>The Self-Driving Yield Engine on BNB Chain</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Protocol</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Smart Contracts</a>
+                    <a href="#">Audit Report</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">GitHub</a>
+                    <a href="#">BscScan</a>
+                    <a href="#">AsterDEX</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="#">Telegram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Discord</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NexusYield Protocol. Built for the BNB Chain Yield Strategy Hackathon.</p>
+        </div>
+    </footer>
+
+    <!-- Web3 Integration -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="js/contracts.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
