@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 /**
  * @title MockWBNB
@@ -210,4 +211,30 @@ contract MockPositionManager {
     function totalSupply() external view returns (uint256) {
         return nextTokenId - 1;
     }
+}
+
+/**
+ * @title MockStrategyForVaultTest
+ * @notice Minimal strategy mock that accepts deposits and returns WBNB on withdraw
+ *         Used in testnet deployment to make the vault work without full strategy infra
+ */
+contract MockStrategyForVaultTest {
+    IERC20 public wbnb;
+
+    constructor(address _wbnb) {
+        wbnb = IERC20(_wbnb);
+    }
+
+    function onDeposit(uint256) external {}
+
+    function onWithdraw(uint256 amount) external {
+        // Return the requested WBNB to the vault (msg.sender)
+        wbnb.transfer(msg.sender, amount);
+    }
+
+    function harvest() external pure returns (uint256) {
+        return 0;
+    }
+
+    receive() external payable {}
 }
