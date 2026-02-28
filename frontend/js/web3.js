@@ -37,20 +37,31 @@ class NexusWeb3 {
             });
 
             this.account = accounts[0];
-            this.provider = new ethers.providers.Web3Provider(window.ethereum);
-            this.signer = this.provider.getSigner();
 
-            // Get chain ID
-            const network = await this.provider.getNetwork();
-            this.chainId = network.chainId;
+            // Use ethers.js if available, otherwise use raw ethereum API
+            if (typeof ethers !== 'undefined') {
+                this.provider = new ethers.providers.Web3Provider(window.ethereum);
+                this.signer = this.provider.getSigner();
+
+                // Get chain ID
+                const network = await this.provider.getNetwork();
+                this.chainId = network.chainId;
+            } else {
+                // Fallback: raw ethereum API
+                const chainIdHex = await window.ethereum.request({ method: 'eth_chainId' });
+                this.chainId = parseInt(chainIdHex, 16);
+                console.warn('⚠️ ethers.js not loaded — using basic wallet mode');
+            }
 
             // Check if we're on BSC
             if (this.chainId !== 56 && this.chainId !== 97) {
                 await this._switchToBSC();
             }
 
-            // Initialize contracts
-            this._initContracts();
+            // Initialize contracts (only if ethers is available)
+            if (typeof ethers !== 'undefined') {
+                this._initContracts();
+            }
 
             // Listen for account/chain changes
             window.ethereum.on('accountsChanged', (accounts) => {

@@ -1,3 +1,7 @@
+import '@nomicfoundation/hardhat-ethers';
+import { config as dotenvConfig } from 'dotenv';
+dotenvConfig();
+
 const config = {
   solidity: {
     version: "0.8.24",

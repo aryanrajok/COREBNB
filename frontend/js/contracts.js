@@ -9,17 +9,17 @@
 // ═══════════════════════════════════════════════════════════
 
 const CONTRACTS = {
-    // External Protocols
-    WBNB: "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
-    ASBNB_TOKEN: "0x77734e70b6E88b4d82fE632a168EDf6e700912b6",
-    ASBNB_MINTING: "0x2F31ab8950c50080E77999fa456372f276952fD8",
-    USDF_TOKEN: "0x5A110fC00474038f6c02E89C707D638602EA44B5",
-    PANCAKE_ROUTER: "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+    // External Protocols (BSC Testnet — Deployed Mock Contracts)
+    WBNB: "0xbc241Ff0c40890F29A5cE726D4B700EC0d855B24",
+    ASBNB_TOKEN: "0x846A4a2216E1c9f57d659FA7f01fF1AB439ebe89",
+    ASBNB_MINTING: "0x846A4a2216E1c9f57d659FA7f01fF1AB439ebe89",
+    USDF_TOKEN: "0x0000000000000000000000000000000000000000",
+    PANCAKE_ROUTER: "0x0000000000000000000000000000000000000000",
 
-    // NexusYield Protocol (UPDATE AFTER DEPLOYMENT)
-    VAULT: "0x0000000000000000000000000000000000000000",
-    STRATEGY_ENGINE: "0x0000000000000000000000000000000000000000",
-    RISK_ENGINE: "0x0000000000000000000000000000000000000000",
+    // NexusYield Protocol (BSC Testnet — LIVE)
+    VAULT: "0x1F8a26b1A713fAad9BDC1dBA506F10613777f1f2",
+    STRATEGY_ENGINE: "0x9b21F8cA3662C731185513EBe27d968c70A6c620",
+    RISK_ENGINE: "0xaa49bE915DD8cA14dA49d7DE2cdCdE2F2cCE1666",
     AUTO_COMPOUNDER: "0x0000000000000000000000000000000000000000",
 };
 
@@ -55,6 +55,8 @@ const VAULT_ABI = [
     "function decimals() external view returns (uint8)",
     "function approve(address spender, uint256 amount) external returns (bool)",
     "event YieldHarvested(uint256 yieldAmount, uint256 newTotalAssets, uint256 timestamp)",
+    "event Deposit(address indexed sender, address indexed owner, uint256 assets, uint256 shares)",
+    "event Withdraw(address indexed sender, address indexed receiver, address indexed owner, uint256 assets, uint256 shares)",
 ];
 
 const STRATEGY_ABI = [
@@ -94,4 +96,7 @@ const ERC20_ABI = [
 ];
 
 // Exposed as globals for browser usage (no bundler)
-
+window.VAULT_ADDRESS = CONTRACTS.VAULT;
+window.WBNB_ADDRESS = CONTRACTS.WBNB;
+window.STRATEGY_ADDRESS = CONTRACTS.STRATEGY_ENGINE;
+window.RISK_ENGINE_ADDRESS = CONTRACTS.RISK_ENGINE;

@@ -1,0 +1,9 @@
+{
+    "name": "nexusyield-frontend",
+    "version": "1.0.0",
+    "description": "NexusYield — The Self-Driving Yield Engine Dashboard",
+    "scripts": {
+        "dev": "npx -y serve . -l 3000",
+        "start": "npx -y serve . -l 3000"
+    }
+}

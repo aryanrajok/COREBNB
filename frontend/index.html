@@ -43,14 +43,56 @@
             </a>
             <div class="nav-links">
                 <a href="#dashboard" class="nav-link active">Dashboard</a>
-                <a href="#strategy" class="nav-link">Strategy</a>
                 <a href="#risk" class="nav-link">Risk Monitor</a>
+                <a href="#transactions" class="nav-link">Transactions</a>
                 <a href="#automation" class="nav-link">Automation</a>
             </div>
-            <button class="btn-connect" id="connectBtn">
-                <span class="btn-pulse"></span>
-                Connect Wallet
-            </button>
+            <div class="wallet-wrapper" id="walletWrapper">
+                <button class="btn-connect" id="connectBtn">
+                    <span class="btn-pulse"></span>
+                    Connect Wallet
+                </button>
+                <!-- Connected state dropdown -->
+                <div class="wallet-dropdown" id="walletDropdown">
+                    <div class="wallet-dropdown-header">
+                        <div class="wallet-dropdown-status">
+                            <span class="wallet-status-dot"></span>
+                            Connected
+                        </div>
+                        <span class="wallet-dropdown-chain" id="walletChain">BNB Chain</span>
+                    </div>
+                    <div class="wallet-dropdown-address" id="walletFullAddr">0x0000...0000</div>
+                    <div class="wallet-dropdown-balance" id="walletBalance">— BNB</div>
+                    <div class="wallet-dropdown-actions">
+                        <button class="wallet-action-btn" id="copyAddrBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" />
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                            </svg>
+                            Copy Address
+                        </button>
+                        <button class="wallet-action-btn" id="viewExplorerBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            View on BscScan
+                        </button>
+                        <button class="wallet-action-btn disconnect" id="disconnectBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -93,6 +135,13 @@
                     </svg>
                     Deposit BNB
                 </button>
+                <button class="btn-secondary" id="withdrawBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    Withdraw
+                </button>
                 <button class="btn-secondary" id="learnBtn">
                     Learn How It Works
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -103,26 +152,125 @@
             </div>
         </div>
         <div class="hero-visual">
-            <div class="engine-visualization" id="engineViz">
-                <div class="engine-ring ring-outer">
-                    <div class="engine-node node-vault" data-label="Vault">
-                        <div class="node-inner">🏦</div>
+            <div class="flow-pipeline" id="flowPipeline">
+                <!-- Step 1: Your BNB -->
+                <div class="pipe-node" data-step="1">
+                    <div class="pipe-icon gold">
+                        <span>💰</span>
+                        <div class="pipe-glow"></div>
+                    </div>
+                    <div class="pipe-label">
+                        <span class="pipe-title">Your BNB</span>
+                        <span class="pipe-sub">Deposit from wallet</span>
                     </div>
                 </div>
-                <div class="engine-ring ring-middle">
-                    <div class="engine-node node-aster" data-label="AsterDEX">
-                        <div class="node-inner">⚡</div>
+
+                <!-- Connector 1→2 -->
+                <div class="pipe-connector" data-step="1">
+                    <div class="pipe-line"></div>
+                    <div class="pipe-fire fire-1"></div>
+                    <div class="pipe-fire fire-2"></div>
+                    <div class="pipe-fire fire-3"></div>
+                    <span class="pipe-action">WRAP</span>
+                </div>
+
+                <!-- Step 2: WBNB -->
+                <div class="pipe-node" data-step="2">
+                    <div class="pipe-icon blue">
+                        <span>🔷</span>
+                        <div class="pipe-glow"></div>
                     </div>
-                    <div class="engine-node node-pancake" data-label="PancakeSwap">
-                        <div class="node-inner">🥞</div>
+                    <div class="pipe-label">
+                        <span class="pipe-title">WBNB</span>
+                        <span class="pipe-sub">Wrapped BNB (ERC-20)</span>
                     </div>
                 </div>
-                <div class="engine-ring ring-inner">
-                    <div class="engine-node node-brain" data-label="Strategy">
-                        <div class="node-inner">🧠</div>
+
+                <!-- Connector 2→3 -->
+                <div class="pipe-connector" data-step="2">
+                    <div class="pipe-line"></div>
+                    <div class="pipe-fire fire-1"></div>
+                    <div class="pipe-fire fire-2"></div>
+                    <div class="pipe-fire fire-3"></div>
+                    <span class="pipe-action">DEPOSIT</span>
+                </div>
+
+                <!-- Step 3: NexusVault -->
+                <div class="pipe-node" data-step="3">
+                    <div class="pipe-icon purple">
+                        <span>🏛️</span>
+                        <div class="pipe-glow"></div>
+                    </div>
+                    <div class="pipe-label">
+                        <span class="pipe-title">NexusVault</span>
+                        <span class="pipe-sub">ERC-4626 • nvBNB minted</span>
                     </div>
                 </div>
-                <div class="engine-particles" id="particles"></div>
+
+                <!-- Connector 3→4 -->
+                <div class="pipe-connector" data-step="3">
+                    <div class="pipe-line"></div>
+                    <div class="pipe-fire fire-1"></div>
+                    <div class="pipe-fire fire-2"></div>
+                    <div class="pipe-fire fire-3"></div>
+                    <span class="pipe-action">DEPLOY</span>
+                </div>
+
+                <!-- Step 4: Strategy Engine -->
+                <div class="pipe-node" data-step="4">
+                    <div class="pipe-icon green">
+                        <span>🧠</span>
+                        <div class="pipe-glow"></div>
+                    </div>
+                    <div class="pipe-label">
+                        <span class="pipe-title">Strategy Engine</span>
+                        <span class="pipe-sub">Auto-allocate funds</span>
+                    </div>
+                </div>
+
+                <!-- Split into two destinations -->
+                <div class="pipe-split" data-step="4">
+                    <div class="pipe-branch branch-left">
+                        <div class="pipe-connector mini" data-step="5a">
+                            <div class="pipe-line"></div>
+                            <div class="pipe-fire fire-1"></div>
+                            <div class="pipe-fire fire-2"></div>
+                        </div>
+                        <div class="pipe-node destination" data-step="5">
+                            <div class="pipe-icon cyan">
+                                <span>⚡</span>
+                                <div class="pipe-glow"></div>
+                            </div>
+                            <div class="pipe-label">
+                                <span class="pipe-title">AsterDEX Earn</span>
+                                <span class="pipe-pct gold-text">~70%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pipe-branch branch-right">
+                        <div class="pipe-connector mini" data-step="5b">
+                            <div class="pipe-line"></div>
+                            <div class="pipe-fire fire-1"></div>
+                            <div class="pipe-fire fire-2"></div>
+                        </div>
+                        <div class="pipe-node destination" data-step="5">
+                            <div class="pipe-icon teal">
+                                <span>🥞</span>
+                                <div class="pipe-glow"></div>
+                            </div>
+                            <div class="pipe-label">
+                                <span class="pipe-title">PancakeSwap V3</span>
+                                <span class="pipe-pct green-text">~30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yield return arrow -->
+                <div class="pipe-yield-return" data-step="6">
+                    <div class="yield-arrow"></div>
+                    <span class="yield-label">🔄 Yield auto-compounds back into vault</span>
+                </div>
             </div>
         </div>
     </section>
@@ -280,75 +428,6 @@
         </div>
     </section>
 
-    <!-- Strategy Section -->
-    <section class="section" id="strategy">
-        <div class="section-header">
-            <h2 class="section-title">Strategy Engine</h2>
-            <p class="section-desc">How the autonomous allocation engine works</p>
-        </div>
-
-        <div class="strategy-flow">
-            <div class="flow-step glass">
-                <div class="flow-number">01</div>
-                <div class="flow-icon">📥</div>
-                <h3>Deposit</h3>
-                <p>Users deposit BNB into the ERC-4626 vault and receive nvBNB shares</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step glass">
-                <div class="flow-number">02</div>
-                <div class="flow-icon">🧠</div>
-                <h3>Assess Risk</h3>
-                <p>RiskEngine calculates on-chain volatility from PancakeSwap V3 TWAP oracle</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step glass">
-                <div class="flow-number">03</div>
-                <div class="flow-icon">⚖️</div>
-                <h3>Allocate</h3>
-                <p>StrategyEngine splits capital: safe (AsterDEX) vs aggressive (PancakeSwap LP)</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step glass">
-                <div class="flow-number">04</div>
-                <div class="flow-icon">🔄</div>
-                <h3>Compound</h3>
-                <p>AutoCompounder permissionlessly harvests and re-deploys yield for 0.5% bounty</p>
-            </div>
-        </div>
-
-        <!-- Four Pillars -->
-        <div class="pillars-grid">
-            <div class="pillar-card glass">
-                <div class="pillar-icon">🔗</div>
-                <h3>Integrate</h3>
-                <p>AsterDEX Earn is the primary yield engine. asBNB minting provides baseline ~28% APY from BNB staking,
-                    Launchpool, and Megadrop rewards.</p>
-                <div class="pillar-tag">Core Primitive</div>
-            </div>
-            <div class="pillar-card glass">
-                <div class="pillar-icon">📈</div>
-                <h3>Stack</h3>
-                <p>Earned yield is re-deployed into PancakeSwap V3 concentrated liquidity positions, stacking additional
-                    fee revenue on top of base yield.</p>
-                <div class="pillar-tag">Composable</div>
-            </div>
-            <div class="pillar-card glass">
-                <div class="pillar-icon">⚡</div>
-                <h3>Automate</h3>
-                <p>Zero manual buttons. Zero multisigs. The compound function is permissionless — anyone can trigger it
-                    and earn a 0.5% bounty as reward.</p>
-                <div class="pillar-tag">100% On-Chain</div>
-            </div>
-            <div class="pillar-card glass">
-                <div class="pillar-icon">🛡️</div>
-                <h3>Protect</h3>
-                <p>IL Shield monitors positions in real-time. Safe Harbor mode auto-exits LP when volatility spikes,
-                    moving everything to AsterDEX.</p>
-                <div class="pillar-tag">Non-Custodial</div>
-            </div>
-        </div>
-    </section>
 
     <!-- Risk Monitor -->
     <section class="section" id="risk">
@@ -474,35 +553,163 @@
         </div>
 
         <div class="automation-grid">
-            <div class="auto-stats glass">
-                <div class="auto-stat">
-                    <span class="auto-stat-value" id="totalCompounds">847</span>
-                    <span class="auto-stat-label">Total Compounds</span>
+            <!-- Stats Cards Row -->
+            <div class="auto-stats-row">
+                <div class="auto-stat-card glass">
+                    <div class="auto-stat-icon" style="--glow: #F0B90B">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F0B90B" stroke-width="2">
+                            <path
+                                d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                        </svg>
+                    </div>
+                    <div class="auto-stat-info">
+                        <span class="auto-stat-value" id="totalCompounds">847</span>
+                        <span class="auto-stat-label">Auto-Compounds</span>
+                    </div>
                 </div>
-                <div class="auto-stat">
-                    <span class="auto-stat-value" id="totalBounties">42.3 BNB</span>
-                    <span class="auto-stat-label">Bounties Paid</span>
+                <div class="auto-stat-card glass">
+                    <div class="auto-stat-icon" style="--glow: #00D395">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00D395" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <div class="auto-stat-info">
+                        <span class="auto-stat-value" id="totalBounties">42.3 BNB</span>
+                        <span class="auto-stat-label">Bounties Paid</span>
+                    </div>
                 </div>
-                <div class="auto-stat">
-                    <span class="auto-stat-value" id="totalRebalances">156</span>
-                    <span class="auto-stat-label">Rebalances</span>
+                <div class="auto-stat-card glass">
+                    <div class="auto-stat-icon" style="--glow: #7B61FF">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B61FF" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                    </div>
+                    <div class="auto-stat-info">
+                        <span class="auto-stat-value" id="totalRebalances">156</span>
+                        <span class="auto-stat-label">Rebalances</span>
+                    </div>
                 </div>
-                <div class="auto-stat">
-                    <span class="auto-stat-value">99.7%</span>
-                    <span class="auto-stat-label">Uptime</span>
+                <div class="auto-stat-card glass">
+                    <div class="auto-stat-icon" style="--glow: #00D395">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00D395" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <div class="auto-stat-info">
+                        <span class="auto-stat-value">99.7%</span>
+                        <span class="auto-stat-label">Uptime</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="activity-log glass">
-                <div class="log-header">
-                    <h3 class="card-title">Recent Activity</h3>
-                    <div class="log-live">
-                        <span class="live-dot"></span>
-                        Live
+            <!-- Live Activity Feed -->
+            <div class="activity-feed glass">
+                <div class="feed-header">
+                    <div class="feed-title-area">
+                        <div class="feed-terminal-dots">
+                            <span class="tdot tdot-red"></span>
+                            <span class="tdot tdot-yellow"></span>
+                            <span class="tdot tdot-green"></span>
+                        </div>
+                        <h3 class="card-title">Live Protocol Activity</h3>
+                    </div>
+                    <div class="feed-live-badge">
+                        <span class="feed-live-pulse"></span>
+                        <span class="feed-live-text">LIVE</span>
                     </div>
                 </div>
-                <div class="log-entries" id="logEntries">
+                <div class="feed-entries" id="logEntries">
                     <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transaction History Section -->
+    <section class="section" id="transactions">
+        <div class="section-header">
+            <h2 class="section-title">Transaction History</h2>
+            <p class="section-desc">Complete record of your deposits, withdrawals, and fund movements — fully on-chain
+                and verifiable</p>
+        </div>
+
+        <!-- User Position Summary -->
+        <div class="position-summary glass" id="positionSummary">
+            <div class="position-header">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)"
+                        stroke-width="2">
+                        <path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4" />
+                        <path d="M4 6v12c0 1.1.9 2 2 2h14v-4" />
+                        <path d="M18 12a2 2 0 000 4h4v-4h-4z" />
+                    </svg>
+                    Your Position
+                </h3>
+                <span class="position-connect-hint" id="posConnectHint">Connect wallet to view</span>
+            </div>
+            <div class="position-stats">
+                <div class="position-stat">
+                    <span class="position-stat-value" id="userShares">0.0000</span>
+                    <span class="position-stat-label">nvBNB Shares</span>
+                </div>
+                <div class="position-stat-divider"></div>
+                <div class="position-stat">
+                    <span class="position-stat-value" id="userAssets">0.0000</span>
+                    <span class="position-stat-label">BNB Value</span>
+                </div>
+                <div class="position-stat-divider"></div>
+                <div class="position-stat">
+                    <span class="position-stat-value accent-green" id="userProfit">+0.0000</span>
+                    <span class="position-stat-label">Yield Earned</span>
+                </div>
+                <div class="position-stat-divider"></div>
+                <div class="position-stat">
+                    <span class="position-stat-value" id="userTxCount">0</span>
+                    <span class="position-stat-label">Transactions</span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Transaction Table -->
+        <div class="tx-table-card glass">
+            <div class="tx-table-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Transaction Log
+                </h3>
+                <div class="tx-table-filters">
+                    <button class="tx-filter-btn active" data-filter="all">All</button>
+                    <button class="tx-filter-btn" data-filter="deposit">Deposits</button>
+                    <button class="tx-filter-btn" data-filter="withdraw">Withdrawals</button>
+                </div>
+            </div>
+            <div class="tx-table-wrapper">
+                <table class="tx-table" id="txTable">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Shares</th>
+                            <th>Tx Hash</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div class="tx-empty-state" id="txEmptyState">
+                    <div class="tx-empty-icon">📋</div>
+                    <h4>No transactions yet</h4>
+                    <p>Connect your wallet and make a deposit to see your transaction history here.</p>
                 </div>
             </div>
         </div>
@@ -546,6 +753,252 @@
         </div>
     </div>
 
+    <!-- Withdraw Modal -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3>Withdraw BNB</h3>
+                <button class="modal-close" id="withdrawModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Amount (nvBNB shares)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="withdrawAmount" placeholder="0.0" min="0.001" step="0.001">
+                        <button class="btn-max" id="withdrawMaxBtn">MAX</button>
+                    </div>
+                    <span class="input-hint">Your balance: <span id="withdrawableBalance">0.0000</span> nvBNB</span>
+                </div>
+                <div class="deposit-preview">
+                    <div class="preview-row">
+                        <span>You'll receive</span>
+                        <span class="preview-value" id="withdrawPreview">0.0 BNB</span>
+                    </div>
+                    <div class="preview-row">
+                        <span>Current share price</span>
+                        <span class="preview-value">1.047 BNB</span>
+                    </div>
+                    <div class="preview-row">
+                        <span>Exit fee</span>
+                        <span class="preview-value highlight">None — 0%</span>
+                    </div>
+                </div>
+                <button class="btn-primary btn-full btn-withdraw" id="confirmWithdraw">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    Withdraw to Wallet
+                </button>
+                <p class="modal-disclaimer">Instant withdrawal. No lock period. Funds return to your wallet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Receipt Modal -->
+    <div class="modal-overlay" id="txReceiptModal">
+        <div class="modal glass tx-receipt-modal">
+            <div class="modal-header">
+                <h3>Transaction Receipt</h3>
+                <button class="modal-close" id="txReceiptClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt-status" id="receiptStatus">
+                    <div class="receipt-check">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="22" stroke="#00D395" stroke-width="2"
+                                fill="rgba(0,211,149,0.1)" />
+                            <path d="M15 24l6 6 12-12" stroke="#00D395" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="receipt-status-text" id="receiptStatusText">Transaction Confirmed!</span>
+                </div>
+
+                <div class="receipt-details">
+                    <div class="receipt-row">
+                        <span class="receipt-label">Type</span>
+                        <span class="receipt-value" id="receiptType">Deposit</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Amount</span>
+                        <span class="receipt-value receipt-amount" id="receiptAmount">0.0 BNB</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Shares Received</span>
+                        <span class="receipt-value" id="receiptShares">0.0 nvBNB</span>
+                    </div>
+                    <div class="receipt-divider"></div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Transaction Hash</span>
+                        <a class="receipt-value receipt-hash" id="receiptTxHash" href="#" target="_blank"
+                            rel="noopener">
+                            0x0000...0000
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Block</span>
+                        <span class="receipt-value" id="receiptBlock">—</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Gas Used</span>
+                        <span class="receipt-value" id="receiptGas">—</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Timestamp</span>
+                        <span class="receipt-value" id="receiptTime">—</span>
+                    </div>
+                </div>
+
+                <div class="receipt-fund-flow" id="receiptFundFlow">
+                    <h4 class="receipt-flow-title">Where Your Funds Go</h4>
+                    <div class="receipt-flow-steps">
+                        <div class="receipt-flow-step completed">
+                            <div class="receipt-flow-dot"></div>
+                            <div class="receipt-flow-info">
+                                <span class="receipt-flow-step-title">BNB Wrapped</span>
+                                <span class="receipt-flow-step-detail" id="flowStep1">BNB → WBNB via WBNB
+                                    contract</span>
+                            </div>
+                        </div>
+                        <div class="receipt-flow-step completed">
+                            <div class="receipt-flow-dot"></div>
+                            <div class="receipt-flow-info">
+                                <span class="receipt-flow-step-title">Deposited to Vault</span>
+                                <span class="receipt-flow-step-detail" id="flowStep2">WBNB → NexusVault → nvBNB
+                                    minted</span>
+                            </div>
+                        </div>
+                        <div class="receipt-flow-step completed">
+                            <div class="receipt-flow-dot"></div>
+                            <div class="receipt-flow-info">
+                                <span class="receipt-flow-step-title">Strategy Deployed</span>
+                                <span class="receipt-flow-step-detail" id="flowStep3">~70% AsterDEX Earn + ~30%
+                                    PancakeSwap V3</span>
+                            </div>
+                        </div>
+                        <div class="receipt-flow-step active">
+                            <div class="receipt-flow-dot"></div>
+                            <div class="receipt-flow-info">
+                                <span class="receipt-flow-step-title">Earning Yield</span>
+                                <span class="receipt-flow-step-detail">Your capital is now generating ~24.7% APY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-actions">
+                    <a class="btn-primary btn-full" id="receiptViewBscscan" href="#" target="_blank" rel="noopener">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        View on BscScan
+                    </a>
+                    <button class="btn-secondary btn-full" id="receiptDoneBtn">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Selection Modal -->
+    <div class="modal-overlay" id="walletModal">
+        <div class="modal glass wallet-modal">
+            <div class="modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="modal-close" id="walletModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="wallet-modal-subtitle">Choose your preferred wallet to connect to NexusYield</p>
+                <div class="wallet-options" id="walletOptions">
+                    <button class="wallet-option" data-wallet="metamask" id="opt-metamask">
+                        <div class="wallet-option-icon" style="background:#F6851B22">
+                            <svg viewBox="0 0 40 40" width="36" height="36">
+                                <path d="M36.8 3L22.2 13.8l2.7-6.4z" fill="#E2761B" />
+                                <path d="M3.2 3l14.4 10.9L15.1 7.4z" fill="#E4761B" />
+                                <path d="M31.6 27.7L27.7 33.6l8.4 2.3 2.4-8.2z" fill="#E4761B" />
+                                <path d="M1.6 27.7l2.4 8.2 8.4-2.3-3.9-5.9z" fill="#E4761B" />
+                                <path d="M12 17.4l-2.4 3.6 8.4.4-.3-9z" fill="#E4761B" />
+                                <path d="M28 17.4l-6-5.2-.2 9.1 8.4-.4z" fill="#E4761B" />
+                            </svg>
+                        </div>
+                        <div class="wallet-option-info">
+                            <span class="wallet-option-name">MetaMask</span>
+                            <span class="wallet-option-tag" id="tag-metamask">Popular</span>
+                        </div>
+                        <svg class="wallet-option-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                    <button class="wallet-option" data-wallet="trust" id="opt-trust">
+                        <div class="wallet-option-icon" style="background:#3375BB22">
+                            <svg viewBox="0 0 40 40" width="36" height="36">
+                                <path d="M20 4C20 4 8 8 8 20c0 8 6 14 12 16 6-2 12-8 12-16C32 8 20 4 20 4z"
+                                    fill="#3375BB" />
+                                <path d="M17 20l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="wallet-option-info">
+                            <span class="wallet-option-name">Trust Wallet</span>
+                            <span class="wallet-option-tag">Mobile</span>
+                        </div>
+                        <svg class="wallet-option-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                    <button class="wallet-option" data-wallet="coinbase" id="opt-coinbase">
+                        <div class="wallet-option-icon" style="background:#0052FF22">
+                            <svg viewBox="0 0 40 40" width="36" height="36">
+                                <circle cx="20" cy="20" r="18" fill="#0052FF" />
+                                <rect x="14" y="14" width="12" height="12" rx="3" fill="#fff" />
+                                <rect x="17" y="17" width="6" height="6" rx="1" fill="#0052FF" />
+                            </svg>
+                        </div>
+                        <div class="wallet-option-info">
+                            <span class="wallet-option-name">Coinbase Wallet</span>
+                            <span class="wallet-option-tag">Web3</span>
+                        </div>
+                        <svg class="wallet-option-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                    <button class="wallet-option" data-wallet="walletconnect" id="opt-walletconnect">
+                        <div class="wallet-option-icon" style="background:#3B99FC22">
+                            <svg viewBox="0 0 40 40" width="36" height="36">
+                                <circle cx="20" cy="20" r="18" fill="#3B99FC" />
+                                <path
+                                    d="M12.5 16.5c4.1-4 10.9-4 15 0l.5.5-1.5 1.4-.5-.5c-3.3-3.2-8.7-3.2-12 0l-.5.5L12 17l.5-.5zm18.5 3.5l1.3 1.3-6.3 6.2c-.4.4-1 .4-1.4 0l-4.5-4.4c-.2-.2-.5-.2-.7 0l-4.5 4.4c-.4.4-1 .4-1.4 0L7.2 21.3 8.5 20l5.6 5.5c.2.2.5.2.7 0l4.5-4.4c.4-.4 1-.4 1.4 0l4.5 4.4c.2.2.5.2.7 0z"
+                                    fill="#fff" />
+                            </svg>
+                        </div>
+                        <div class="wallet-option-info">
+                            <span class="wallet-option-name">WalletConnect</span>
+                            <span class="wallet-option-tag">QR Code</span>
+                        </div>
+                        <svg class="wallet-option-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="wallet-modal-footer">By connecting, you agree to the Terms of Service.<br>NexusYield is fully
+                    non-custodial.</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-inner">
@@ -580,7 +1033,15 @@
     </footer>
 
     <!-- Web3 Integration -->
-    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script>
+        // Fallback: if cdnjs fails, try unpkg
+        if (typeof ethers === 'undefined') {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js';
+            document.head.appendChild(s);
+        }
+    </script>
     <script src="js/contracts.js"></script>
     <script src="js/web3.js"></script>
     <script src="js/app.js"></script>

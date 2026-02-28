@@ -11,31 +11,6 @@ import "../contracts/modules/AutoCompounder.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 /**
- * @title MockStrategyForVaultTest
- * @notice A simple mock strategy that accepts deposits/withdrawals for testing
- */
-contract MockStrategyForVaultTest {
-    IERC20 public wbnb;
-
-    constructor(address _wbnb) {
-        wbnb = IERC20(_wbnb);
-    }
-
-    function onDeposit(uint256) external {}
-
-    function onWithdraw(uint256 amount) external {
-        // Return the requested WBNB to the vault (msg.sender)
-        wbnb.transfer(msg.sender, amount);
-    }
-
-    function harvest() external pure returns (uint256) {
-        return 0;
-    }
-
-    receive() external payable {}
-}
-
-/**
  * @title IntegrationTest
  * @notice End-to-end integration test — deploys the full protocol stack
  */
